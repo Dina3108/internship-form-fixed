@@ -409,7 +409,18 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
           });
-          const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response.' }));
+          const rawText = await res.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            const isStaticHost = window.location.hostname.endsWith('github.io');
+            const msg = isStaticHost || res.status === 405
+              ? `GitHub Pages cannot execute PHP (HTTP ${res.status}). Deploy this repo on Render, Railway, or a PHP 8+ host to submit.`
+              : `Server returned non-JSON response (HTTP ${res.status}). Ensure PHP 8+ is running.`;
+            showStatus(msg, false);
+            return;
+          }
           if (!res.ok || !data.ok) {
             showStatus(data.error || `Request failed (${res.status}).`, false);
             return;
