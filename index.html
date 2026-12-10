@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Application — Fixed</title>
+    <style>
+      :root {
+        --bg: #07111e;
+        --card: #0d1c30;
+        --input: #14263d;
+        --border: #233b59;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #65c322;
+        --accent-hover: #57ab1c;
+        --danger: #ef4444;
+        --success: #22c55e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+      }
+      .card {
+        width: 100%;
+        max-width: 680px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: 1.4rem;
+      }
+      .sub {
+        margin: 0 0 20px 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 600px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+      .full { grid-column: 1 / -1; }
+      label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #cbd5e1;
+      }
+      input, select, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--input);
+        color: var(--text);
+        font-size: 0.92rem;
+      }
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      button {
+        margin-top: 18px;
+        width: 100%;
+        padding: 13px 18px;
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #052e16;
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover { background: var(--accent-hover); }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      .status {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: none;
+      }
+      .status.show { display: block; }
+      .status.ok { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--success); color: #86efac; }
+      .status.err { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Start Your Internship</h1>
+      <p class="sub">No third-party tracking scripts (no Clarity ERR_BLOCKED_BY_CLIENT) and safe JSON PHP handling (no HTTP 500).</p>
+
+      <form id="internshipForm" novalidate>
+        <div class="grid">
+          <div>
+            <label for="fullName">Full Name*</label>
+            <input id="fullName" name="fullName" type="text" required placeholder="Your full name" />
+          </div>
+          <div>
+            <label for="email">Email Address*</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="phone">Phone / WhatsApp*</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+91 9876543210" />
+          </div>
+          <div>
+            <label for="college">College &amp; Degree*</label>
+            <input id="college" name="college" type="text" required placeholder="College & Degree" />
+          </div>
+          <div>
+            <label for="track">Internship Track*</label>
+            <select id="track" name="track" required>
+              <option value="Full Stack Web Development">Full Stack Web Development</option>
+              <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+              <option value="Mobile App Development">Mobile App Development</option>
+              <option value="UI / UX Design">UI / UX Design</option>
+            </select>
+          </div>
+          <div>
+            <label for="duration">Preferred Duration</label>
+            <select id="duration" name="duration">
+              <option value="1 Month">1 Month</option>
+              <option value="2 Months" selected>2 Months</option>
+              <option value="3 Months">3 Months</option>
+              <option value="6 Months">6 Months</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="portfolioLink">GitHub / Portfolio / Resume Link</label>
+            <input id="portfolioLink" name="portfolioLink" type="url" placeholder="https://..." />
+          </div>
+          <div class="full">
+            <label for="intro">Skills &amp; Brief Intro</label>
+            <textarea id="intro" name="intro" placeholder="Briefly describe your skills and projects..."></textarea>
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit">Submit Internship Application</button>
+        <div id="statusBox" class="status" role="status"></div>
+      </form>
+    </main>
+
+    <script>
+      const form = document.getElementById('internshipForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const statusBox = document.getElementById('statusBox');
+
+      function showStatus(msg, isOk) {
+        statusBox.textContent = msg;
+        statusBox.className = `status show ${isOk ? 'ok' : 'err'}`;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const payload = Object.fromEntries(new FormData(form).entries());
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        statusBox.className = 'status';
+
+        try {
+          const res = await fetch('api/send-internship.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response.' }));
+          if (!res.ok || !data.ok) {
+            showStatus(data.error || `Request failed (${res.status}).`, false);
+            return;
+          }
+          showStatus(data.message || 'Application submitted successfully!', true);
+          form.reset();
+        } catch (err) {
+          showStatus('Network error while submitting application. Please try again.', false);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Internship Application';
+        }
+      });
+    </script>
+  </body>
+</html>
+
