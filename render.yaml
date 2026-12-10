@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: internship-form-fixed
+    runtime: docker
+    plan: free
+    autoDeploy: true
