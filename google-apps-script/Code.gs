@@ -1,7 +1,7 @@
 function doPost(e) {
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1')
-      || SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var ss = SpreadsheetApp.openById('16y-MowJvyDlvyCQdce55tte7IdJXFa6jTkG3mLT04BY');
+    var sheet = ss.getSheetByName('Sheet1') || ss.getSheets()[0];
 
     if (sheet.getLastRow() === 0) {
       sheet.appendRow([
