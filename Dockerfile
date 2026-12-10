@@ -9,3 +9,4 @@ RUN mkdir -p /var/www/html/data \
     && chmod -R 755 /var/www/html
 
 EXPOSE 80
+

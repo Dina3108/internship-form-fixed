@@ -382,6 +382,9 @@
     </main>
 
     <script>
+      // Paste your deployed Google Apps Script Web App URL here to save directly to Google Sheets (works on GitHub Pages too):
+      const GOOGLE_SCRIPT_URL = '';
+
       const form = document.getElementById('internshipForm');
       const submitBtn = document.getElementById('submitBtn');
       const statusBox = document.getElementById('statusBox');
@@ -404,6 +407,18 @@
         statusBox.className = 'status';
 
         try {
+          if (GOOGLE_SCRIPT_URL) {
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload),
+            });
+            showStatus('Application submitted and saved to Google Sheet!', true);
+            form.reset();
+            return;
+          }
+
           const res = await fetch('api/send-internship.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
