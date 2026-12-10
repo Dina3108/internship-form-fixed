@@ -82,7 +82,6 @@ try {
         throw new RuntimeException('Unable to write application record.');
     }
 
-    // Optional mail notification: never fail the submission if local MTA is not configured
     $mailSent = false;
     if (function_exists('mail')) {
         $to = 'hr@adhocsoftwares.com';
